@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+/* Fondo azul cielo sutil */
+body {
+  @apply text-gray-900 antialiased;
+  background:
+    radial-gradient(900px 400px at 20% -10%, rgba(14,165,233,0.12), transparent 60%),
+    radial-gradient(800px 350px at 100% 0%, rgba(56,189,248,0.10), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+}
+
+a { @apply text-sky-700 hover:text-sky-800 underline-offset-2 hover:underline; }
+
+/* Panel suave blanco sin blur */
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid rgba(148,163,184,0.25);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.06);
+}
+
+/* Botones tipo píldora (primario y secundario) */
+.pill-btn {
+  background-color: rgb(2 132 199); /* sky-600 */
+  color: #fff;
+  border-radius: 9999px;
+  padding: 0.5rem 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(2,132,199,0.25);
+}
+.pill-btn:hover { background-color: rgb(3 105 161); /* sky-700 */ }
+.pill-btn:disabled { opacity: 0.75; cursor: not-allowed; }
+.pill-btn--secondary {
+  background-color: #eef2f7;
+  color: #0f172a;
+  box-shadow: none;
+}
+.pill-btn--secondary:hover { background-color: #e5eaf0; }
+
+/* Tarjetas limpias */
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(148,163,184,0.25);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.04);
+}
