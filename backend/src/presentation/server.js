@@ -5,9 +5,22 @@ const authRoutes = require('./routes/auth.routes');
 const productRoutes = require('./routes/product.routes');
 const orderRoutes = require('./routes/order.routes');
 
-// CORS: ajusta origin según tu frontend si cambia el puerto/dominio
-app.use(cors({ origin: 'http://localhost:5173' }));
+// ✅ ORDEN CORRECTO: JSON primero, luego CORS
 app.use(express.json());
+
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://final-3ef78.web.app",
+    "https://final-3ef78.firebaseapp.com"
+  ],
+  methods: "GET,POST,PUT,DELETE,OPTIONS",
+  credentials: true,
+  allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"]
+}));
+
+// ✅ Manejar explícitamente preflight OPTIONS
+app.options('*', cors());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
